@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>考研必考词自测 · 标红释义</title>
+<style>
+:root{
+  --bg:#faf8f6; --card:#fff; --ink:#231f1c; --muted:#7d746c;
+  --line:#e8e2db; --line2:#f2ece6;
+  --red:#c0392b; --red-soft:#fceceA; --red-line:#f0c4bd;
+  --green:#1f7a55; --green-soft:#e6f4ee;
+  --amber:#a86a10; --amber-soft:#fdf3e0;
+  --accent:#2b4c7e; --accent-soft:#eaeff8;
+  --shadow:0 1px 2px rgba(30,20,10,.05),0 6px 20px rgba(30,20,10,.06);
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#141317; --card:#1d1c22; --ink:#e9e5e1; --muted:#9c948c;
+    --line:#302e37; --line2:#272530;
+    --red:#f07b6b; --red-soft:#3a2320; --red-line:#5c332c;
+    --green:#5cc79b; --green-soft:#17322a;
+    --amber:#e0a94a; --amber-soft:#33280f;
+    --accent:#8fb0e8; --accent-soft:#1d2636;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); min-height:100vh;
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+       "Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 72px}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+}
+.hd{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:700;font-size:16px;letter-spacing:.02em;white-space:nowrap}
+.brand em{font-style:normal;color:var(--red)}
+nav{margin-left:auto;display:flex;gap:2px;background:var(--line2);padding:3px;border-radius:11px}
+nav button{
+  border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;
+  padding:6px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;font-weight:500;
+}
+nav button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.07)}
+nav button:hover:not(.on){color:var(--ink)}
+
+/* generic */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+      box-shadow:var(--shadow);padding:18px 18px;margin:16px 0}
+h2{font-size:18px;margin:0 0 4px}
+h3{font-size:14px;margin:22px 0 10px;color:var(--muted);font-weight:600;
+   letter-spacing:.06em;text-transform:uppercase}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 4px}
+.btn{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;
+  padding:11px 18px;border-radius:11px;cursor:pointer;font-size:15px;font-weight:500;
+  transition:.14s;
+}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{opacity:.86}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.good{border-color:var(--green);color:var(--green)}
+.btn.good:hover{background:var(--green-soft)}
+.btn.good.on{background:var(--green-soft)}
+.btn.bad{border-color:var(--red);color:var(--red)}
+.btn.bad:hover{background:var(--red-soft)}
+.btn.bad.on{background:var(--red-soft)}
+.btn.warn{border-color:var(--amber);color:var(--amber)}
+.btn.warn:hover{background:var(--amber-soft)}
+.btn.warn.on{background:var(--amber-soft)}
+.kbd{
+  font-size:11px;border:1px solid currentColor;border-radius:5px;padding:0 5px;margin-left:6px;
+  opacity:.5;font-variant-numeric:tabular-nums;
+}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* mode picker */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}}
+.mode{
+  border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:14px 15px;
+  cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.14s;
+}
+.mode:hover{border-color:var(--muted)}
+.mode.on{border-color:var(--red);background:var(--red-soft)}
+.mode > b{display:block;font-size:15px;margin-bottom:3px}   /* title only, not the
+   <b style="color:var(--red)"> phrases inside the description */
+.mode span{font-size:13px;color:var(--muted);line-height:1.5}
+.mode.wide{grid-column:1/-1}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;
+  font-size:13.5px;padding:7px 12px;border-radius:20px;cursor:pointer;transition:.12s;
+  font-variant-numeric:tabular-nums;
+}
+.chip:hover{border-color:var(--muted)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme:dark){.chip.on{color:#0d1520}}
+.chip small{opacity:.62;margin-left:4px;font-size:11.5px}
+
+/* quiz */
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.bar{flex:1;height:6px;background:var(--line2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .3s}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.prompt{
+  text-align:center;padding:26px 10px 22px;
+}
+.prompt .ask{font-size:13px;color:var(--muted);margin-bottom:12px}
+.prompt .word{
+  font-size:clamp(30px,8vw,44px);font-weight:700;letter-spacing:-.01em;line-height:1.15;
+  word-break:break-word;
+}
+.prompt .pos{font-size:14px;color:var(--muted);margin-top:8px;font-style:italic}
+.speak{
+  border:1px solid var(--line);background:var(--card);border-radius:50%;width:34px;height:34px;
+  cursor:pointer;font-size:15px;line-height:1;margin-left:8px;vertical-align:middle;
+  color:var(--muted);
+}
+.speak:hover{color:var(--ink);border-color:var(--muted)}
+
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.opt{
+  display:flex;align-items:flex-start;gap:11px;text-align:left;font:inherit;color:inherit;
+  border:1.5px solid var(--line);background:var(--card);border-radius:12px;
+  padding:13px 15px;cursor:pointer;transition:.13s;width:100%;
+}
+.opt:hover:not(.locked){border-color:var(--muted)}
+.opt .k{
+  flex:0 0 22px;height:22px;border-radius:7px;background:var(--line2);color:var(--muted);
+  font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  margin-top:1px;
+}
+.opt .t{flex:1;font-size:15.5px;line-height:1.5}
+.opt .t i.pos{font-style:normal;color:var(--muted);font-weight:600;font-size:13.5px;margin-right:5px}
+i.pos{font-style:normal;color:var(--muted);font-weight:600}
+.tag i.pos{color:inherit;opacity:.66;margin-right:3px}
+.ans{background:var(--line2);border-radius:12px;padding:14px 15px;font-size:14.5px;line-height:1.75}
+.ans .def{font-size:14.5px;line-height:1.75}
+.ans b.w{font-size:17px;font-weight:700;margin-right:7px}
+.opt.correct{border-color:var(--green);background:var(--green-soft)}
+.opt.correct .k{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt.wrong .k{background:var(--red);color:#fff}
+.opt.miss{border-color:var(--amber);background:var(--amber-soft)}
+.opt.locked{cursor:default}
+.box{
+  flex:0 0 20px;height:20px;border-radius:6px;border:1.5px solid var(--line);
+  margin-top:2px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:#fff;
+}
+.opt.correct .box,.opt.miss .box{background:var(--green);border-color:var(--green)}
+.opt.miss{--amber:var(--amber)}
+.opt.correct .box::after{content:"✓"}
+.opt.miss .box{background:var(--amber);border-color:var(--amber)}
+.opt.miss .box::after{content:"!"}
+.opt.sel .box{background:var(--accent);border-color:var(--accent)}
+.opt.sel .box::after{content:"✓"}
+
+.fb{margin-top:16px;border-radius:12px;padding:13px 15px;font-size:14.5px;line-height:1.6}
+.fb.ok{background:var(--green-soft);color:var(--green)}
+.fb.no{background:var(--red-soft);color:var(--red)}
+.fb b{font-weight:700}
+.fb .def{margin-top:7px;color:var(--ink);font-size:14.5px}
+
+mark{
+  background:var(--red-soft);color:var(--red);border-radius:4px;padding:0 2px;
+  font-weight:600;
+}
+
+/* result */
+.score{text-align:center;padding:12px 0 4px}
+.score .n{font-size:52px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.score .n span{font-size:22px;color:var(--muted);font-weight:600}
+.score .l{color:var(--muted);font-size:14px;margin-top:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.stat{background:var(--line2);border-radius:11px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-size:21px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* list */
+.item{border-bottom:1px solid var(--line2);padding:14px 0}
+.item:last-child{border-bottom:0}
+.item .top{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.item .w{font-size:17px;font-weight:700}
+.badge{
+  font-size:11.5px;padding:2px 8px;border-radius:20px;background:var(--accent-soft);
+  color:var(--accent);font-weight:600;white-space:nowrap;
+}
+.badge.red{background:var(--red-soft);color:var(--red)}
+.item .d{color:var(--muted);font-size:14px;margin-top:5px;line-height:1.6}
+.item .keys{margin-top:7px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  font-size:13px;background:var(--red-soft);color:var(--red);border-radius:7px;
+  padding:3px 9px;font-weight:600;
+}
+.x{
+  margin-left:auto;border:0;background:transparent;color:var(--muted);cursor:pointer;
+  font-size:18px;line-height:1;padding:2px 4px;border-radius:6px;
+}
+.x:hover{color:var(--red);background:var(--red-soft)}
+
+input[type=search],input[type=text]{
+  width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);outline:none;
+}
+input[type=search]:focus{border-color:var(--accent)}
+.empty{text-align:center;color:var(--muted);padding:44px 10px;font-size:14.5px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 16px 10px;line-height:1.8}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="brand">考研<em>词表</em>自测</div>
+    <nav id="nav">
+      <button data-v="home">练习</button>
+      <button data-v="wrong">错题本</button>
+      <button data-v="mastered">已标熟</button>
+      <button data-v="search">查词</button>
+    </nav>
+  </div>
+</header>
+<div class="wrap"><div id="app"></div></div>
+<footer>
+  题库来源：《27红宝书自测表》<span id="books"></span> · 共 <b id="total"></b> 词<br>
+  <span class="note">红字 = 原表标红的常考释义，为本站主要考察对象</span>
+  <div id="syncUi"></div>
+</footer>
+
+<script>
+const WORDS = /*__WORDS__*/[];
+const BOOK_NAMES = /*__BOOKS__*/[];
+</script>
+<script>
+(function(){
+"use strict";
+const $  = s => document.querySelector(s);
+const app= $('#app');
+const LS_WRONG='kaoyan_wrong_v1', LS_STATS='kaoyan_stats_v1', LS_PREF='kaoyan_pref_v1', LS_MASTERED='kaoyan_mastered_v1';
+const LS_PW='kaoyan_phrase_wrong_v1', LS_PM='kaoyan_phrase_mastered_v1', LS_PS='kaoyan_phrase_stats_v1', LS_PPREF='kaoyan_phrase_pref_v1';
+const LS_SYNC='kaoyan_sync_v1';
+const SYNC_API_BASE = /*__SYNC_API__*/'';
+const SYNC_API = (location.protocol==='file:'||location.protocol==='')
+  ? '' : (SYNC_API_BASE || '/api/sync');
+
+/* ---------- utils ---------- */
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,
+              c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+function uniq(a){return [...new Set(a.filter(Boolean))];}
+function pick(a){return a[Math.random()*a.length|0];}
+
+/* every red meaning is kept; renderDef skips an occurrence already covered by a longer key */
+function topKeys(keys){
+  const ks = uniq(keys).map(k=>k.trim()).filter(k=>k.length);
+  return ks;
+}
+/* part of speech per meaning ('客观的' -> 'adj'), so quiz options can be labelled */
+const GPOS = Object.create(null);
+for(const w of WORDS){
+  const p = w.p || {};
+  for(const k in p) if(!(k in GPOS)) GPOS[k] = p[k];
+}
+/* a word's own POS wins over the global map: the same Chinese gloss can be a noun
+   in one word ('n.暗示' implication) and a verb in another ('vt.暗示' imply) */
+function posOf(t, p){
+  return (p && p[t]) || GPOS[t] || '';
+}
+function posHtml(t, p){
+  const pos = posOf(t, p);
+  return (pos ? '<i class="pos">'+esc(pos)+'.</i>' : '') + esc(t);
+}
+/* one label for a list of meanings: 'adj.史诗般的、漫长而艰难的' when they share
+   a part of speech, otherwise one label each */
+function corrText(list, p){
+  const ps = list.map(t=>posOf(t, p));
+  const one = ps[0] && ps.every(x=>x===ps[0]);
+  return one ? esc(ps[0])+'.'+list.map(esc).join('、')
+             : list.map(t=>esc((posOf(t,p)?posOf(t,p)+'.':'')+t)).join('、');
+}
+/* render a definition with its 标红 meanings marked */
+function renderDef(def, keys){
+  const src = esc(def);
+  const ks = topKeys(keys).map(k=>esc(k)).filter(k=>k.length).sort((a,b)=>b.length-a.length);
+  const n = src.length;
+  const marked = new Uint8Array(n);
+  for(const e of ks){
+    let from = 0, idx;
+    while((idx = src.indexOf(e, from)) !== -1){
+      let overlap = false;
+      for(let i=idx; i<idx+e.length; i++){ if(marked[i]){ overlap = true; break; } }
+      if(!overlap){ for(let i=idx; i<idx+e.length; i++) marked[i] = 1; }
+      from = idx + 1;
+    }
+  }
+  let out = '';
+  for(let i=0; i<n; ){
+    if(marked[i]){
+      out += '<mark>';
+      while(i<n && marked[i]){ out += src[i]; i++; }
+      out += '</mark>';
+    } else {
+      out += src[i]; i++;
+    }
+  }
+  return out;
+}
+let _audio = null;
+function speak(t){
+  try{
+    /* a variant headword ('marvelous / marvellous', 'among（st）') reads as noise,
+       so only the first form is spoken */
+    const w = String(t==null?'':t).split('/')[0].split('（')[0].split('(')[0].trim();
+    if(!w) return;
+    /* 优先用有道在线发音（mp3 音频，手机/微信浏览器都支持）；失败再退回系统语音 */
+    if(_audio){ try{_audio.pause();}catch(e){} _audio=null; }
+    const a = new Audio('https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(w)+'&type=0');
+    _audio = a;
+    a.play().catch(function(){
+      if(window.speechSynthesis){
+        try{
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(w);
+          u.lang='en-US'; u.rate=.92;
+          const v = speechSynthesis.getVoices().find(v=>/^en[-_]US/i.test(v.lang))
+                 || speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));
+          if(v) u.voice=v;
+          speechSynthesis.speak(u);
+        }catch(e){}
+      }
+    });
+  }catch(e){}
+}
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged=()=>{};
+/* ---------- data index ---------- */
+/* Two books are two independent unit series (both start at Unit 1), so a unit
+   is only ever addressed as book+unit -- 'b:u' is that composite key. */
+const BOOKS = BOOK_NAMES.map((name,i)=>({i, name}));
+const BK = w => w.b||0;                    // book index of a record
+const UK = w => (w.b||0)+':'+w.u;          // composite unit key
+function unitName(w){ return BOOK_NAMES[BK(w)] + ' Unit ' + w.u; }
+
+const BY_UNIT  = {};                       // 'b:u' -> [word,...]
+const UNITS_OF = {};                       // book -> [unit,...]
+for(const w of WORDS){
+  (BY_UNIT[UK(w)] = BY_UNIT[UK(w)]||[]).push(w);
+  if(!UNITS_OF[BK(w)]) UNITS_OF[BK(w)] = new Set();
+  UNITS_OF[BK(w)].add(w.u);
+}
+for(const b in UNITS_OF) UNITS_OF[b] = [...UNITS_OF[b]].sort((a,b)=>a-b);
+const BOOK_N = BOOKS.map(b => WORDS.filter(w=>BK(w)===b.i).length);
+
+$('#total').textContent = WORDS.length;
+$('#books').textContent = BOOKS.map((b,i)=>`${b.name} ${BOOK_N[i]} 词`).join(' + ');
+
+/* words that can carry a 多选 question: >=2 non-red meanings to serve as distractors */
+const MULTI_OK = new Set(WORDS.filter(w => (w.o&&w.o.length)>=2 && (w.k&&w.k.length)>=1));
+/* distractor pool of 标红 meanings, kept per book: a word must never be offered a
+   gloss that is the right answer to its own question (the two books overlap) */
+const KEYS_OF = BOOKS.map(()=>[]);
+for(const w of WORDS) KEYS_OF[BK(w)].push(...topKeys(w.k||[]));
+const ALL_KEYS = KEYS_OF.map(ks => uniq(ks).filter(k=>k.length>=2&&k.length<=12));
+
+/* ---------- storage ---------- */
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}
+  if(k===LS_WRONG||k===LS_STATS||k===LS_PREF||k===LS_MASTERED||k===LS_PW||k===LS_PM||k===LS_PS) schedulePush();}
+let WRONG = load(LS_WRONG, []);           // [{w,u,b,d,k,o,n,ts}]
+let STATS = load(LS_STATS, {q:0,ok:0,sess:0,byUnit:{}});
+let MASTERED = load(LS_MASTERED, {});     // {'b:u:w' -> ts} 已标熟，练习时跳过
+let PW = load(LS_PW, []);                 // [{id,n,ts}]
+let PM = load(LS_PM, {});                 // {id -> ts} 短语已标熟
+let PS = load(LS_PS, {q:0,ok:0,sess:0});  // 短语自测统计
+
+/* saved before 基础词 existed: no book on the record, plain unit in byUnit */
+WRONG.forEach(x=>{ if(x.b==null) x.b = 0; });
+STATS.byUnit = Object.fromEntries(Object.entries(STATS.byUnit||{})
+  .map(([k,v]) => [k.includes(':') ? k : '0:'+k, v]));
+
+/* ---------- cross-device sync ---------- */
+/* One pairing code names a cloud namespace (Cloudflare KV). The first device to
+   open auto-generates a code; another device joins by entering the same code.
+   WRONG and STATS merge on pull (union / per-field max), then the merged whole is
+   pushed back. Everything is best-effort: offline or file:// just keeps local. */
+let SYNC = load(LS_SYNC, {});
+function genCode(){
+  const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';     // no I L O 0 1
+  const c=()=>A[Math.random()*A.length|0];
+  let s=''; for(let i=0;i<8;i++) s+=c();
+  return s.slice(0,4)+'-'+s.slice(4);
+}
+function normCode(s){ return String(s==null?'':s).toUpperCase().replace(/[^A-Z0-9]/g,''); }
+
+function wrongKey(x){ return (x.b||0)+':'+x.u+':'+x.w; }
+function mergeState(local, cloud){
+  if(!cloud) return {wrong:local.wrong, stats:local.stats, pref:local.pref, mastered:local.mastered||{}, pw:local.pw||[], pm:local.pm||{}, ps:local.ps||{q:0,ok:0,sess:0}};
+  const out = {wrong:[], stats:{}, pref: cloud.pref || local.pref || {}, mastered:{}, pw:[], pm:{}, ps:{q:0,ok:0,sess:0}};
+  const m = new Map();
+  for(const x of (local.wrong||[])) m.set(wrongKey(x), x);
+  for(const x of (cloud.wrong||[])){
+    const k=wrongKey(x), p=m.get(k);
+    if(!p || (x.n||1)>(p.n||1) || ((x.n||1)===(p.n||1) && (x.ts||0)>(p.ts||0))) m.set(k,x);
+  }
+  out.wrong = [...m.values()];
+  const a=local.stats||{}, b=cloud.stats||{};
+  out.stats = { q:Math.max(a.q||0,b.q||0), ok:Math.max(a.ok||0,b.ok||0),
+                sess:Math.max(a.sess||0,b.sess||0), byUnit:{} };
+  for(const u of new Set([...Object.keys(a.byUnit||{}), ...Object.keys(b.byUnit||{})])){
+    const A=(a.byUnit&&a.byUnit[u])||{}, B=(b.byUnit&&b.byUnit[u])||{};
+    out.stats.byUnit[u] = {q:Math.max(A.q||0,B.q||0), ok:Math.max(A.ok||0,B.ok||0)};
+  }
+  out.mastered = Object.assign({}, local.mastered||{}, cloud.mastered||{});
+  const pwMap = new Map();
+  for(const x of (local.pw||[])) pwMap.set(x.id, x);
+  for(const x of (cloud.pw||[])){
+    const p=pwMap.get(x.id);
+    if(!p || (x.n||1)>(p.n||1) || ((x.n||1)===(p.n||1) && (x.ts||0)>(p.ts||0))) pwMap.set(x.id, x);
+  }
+  out.pw = [...pwMap.values()];
+  out.pm = Object.assign({}, local.pm||{}, cloud.pm||{});
+  const psa=local.ps||{}, psb=cloud.ps||{};
+  out.ps = {q:Math.max(psa.q||0,psb.q||0), ok:Math.max(psa.ok||0,psb.ok||0), sess:Math.max(psa.sess||0,psb.sess||0)};
+  return out;
+}
+
+async function syncPull(){
+  if(!SYNC.key || !SYNC_API) return false;
+  try{
+    const r = await fetch(SYNC_API+'?key='+encodeURIComponent(normCode(SYNC.key)), {cache:'no-store'});
+    if(!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    const merged = mergeState({wrong:WRONG, stats:STATS, pref:load(LS_PREF,{}), mastered:MASTERED, pw:PW, pm:PM, ps:PS}, j.state);
+    WRONG = merged.wrong; STATS = merged.stats; MASTERED = merged.mastered||{};
+    PW = merged.pw||[]; PM = merged.pm||{}; PS = merged.ps||{q:0,ok:0,sess:0};
+    save(LS_WRONG, WRONG); save(LS_STATS, STATS); save(LS_MASTERED, MASTERED);
+    save(LS_PW, PW); save(LS_PM, PM); save(LS_PS, PS);
+    if(merged.pref && Object.keys(merged.pref).length) save(LS_PREF, merged.pref);
+    return true;
+  }catch(e){ return false; }
+}
+
+let pushTimer = null;
+function schedulePush(){
+  if(!SYNC.key || !SYNC_API) return;
+  clearTimeout(pushTimer); pushTimer = setTimeout(syncPush, 700);
+}
+async function syncPush(){
+  if(!SYNC.key || !SYNC_API) return;
+  const body = JSON.stringify({ key: normCode(SYNC.key),
+    state: { wrong: WRONG, stats: STATS, pref: load(LS_PREF,{}), mastered: MASTERED, pw: PW, pm: PM, ps: PS } });
+  try{
+    const r = await fetch(SYNC_API, {method:'PUT', headers:{'Content-Type':'application/json'}, body});
+    if(!r.ok) throw new Error(r.status);
+    SYNC.ok = true;
+  }catch(e){ SYNC.ok = false; }
+  save(LS_SYNC, SYNC);
+  setSyncLabel();
+}
+
+function syncUi(){
+  if(!SYNC_API) return {btn:'☁ 本地打开 · 未启用云端同步'};
+  if(!SYNC.key) return {btn:'☁ 同步：未配对'};
+  if(SYNC.ok===false) return {btn:'☁ '+SYNC.key+' · 同步失败（离线？）'};
+  if(SYNC.ok)        return {btn:'☁ '+SYNC.key+' · 已同步 ✓'};
+  return {btn:'☁ '+SYNC.key+' · 同步中…'};
+}
+function setSyncLabel(){
+  const t = $('#syncToggle'); if(t) t.textContent = syncUi().btn;
+}
+
+function renderSyncUi(){
+  const el = $('#syncUi'); if(!el) return;
+  const code = SYNC.key || '';
+  el.innerHTML = `
+  <div style="margin-top:12px">
+    <button id="syncToggle" class="chip" style="font-size:13px">${syncUi().btn}</button>
+    <div id="syncPanel" style="display:none;text-align:left;max-width:430px;margin:10px auto 0;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)">
+      ${!SYNC_API
+        ? `<p class="note" style="margin:0">现在是从本地文件打开的，没有云端地址，无法同步。用部署后的网址打开，即可跨设备同步错题本和统计。</p>`
+        : `<p class="note" style="margin:0 0 10px">在<b>每台设备</b>输入相同的配对码，错题本和学习统计就会自动合并同步。只需配对一次。</p>
+           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+             <span style="font-weight:700;letter-spacing:.06em">${esc(code)}</span>
+             <button class="btn ghost" id="syncCopy" style="padding:6px 12px">复制配对码</button>
+             <button class="btn ghost" id="syncNew" style="padding:6px 12px">换一个</button>
+           </div>
+           <div style="display:flex;gap:8px;margin-top:10px">
+             <input type="text" id="syncIn" placeholder="输入另一台设备的配对码" maxlength="12" autocomplete="off" style="flex:1">
+             <button class="btn primary" id="syncJoin" style="padding:8px 14px">配对</button>
+           </div>
+           <div style="margin-top:10px"><button class="btn ghost" id="syncOff" style="padding:5px 10px">断开同步</button></div>`}
+    </div>
+  </div>`;
+  $('#syncToggle').onclick = ()=>{
+    const p = $('#syncPanel');
+    p.style.display = p.style.display==='none' ? 'block' : 'none';
+  };
+  if(SYNC_API){
+    $('#syncCopy').onclick = async ()=>{
+      try{ await navigator.clipboard.writeText(code); alert('已复制配对码：'+code); }
+      catch(e){ prompt('复制这个配对码到另一台设备：', code); }
+    };
+    $('#syncNew').onclick = ()=>{
+      SYNC.key = genCode(); SYNC.ok = undefined; save(LS_SYNC, SYNC); renderSyncUi(); syncPush();
+    };
+    $('#syncJoin').onclick = ()=>{
+      const v = normCode($('#syncIn').value);
+      if(v.length < 4) return alert('配对码太短，请核对后重输。');
+      SYNC.key = v; SYNC.ok = undefined; save(LS_SYNC, SYNC); renderSyncUi();
+      syncPull().then(ok=>{ SYNC.ok = ok ? true : false; save(LS_SYNC, SYNC); renderSyncUi(); renderHome(); });
+    };
+    $('#syncOff').onclick = ()=>{
+      if(confirm('断开同步？本机进度会保留，但不再与云端合并。')){
+        SYNC = {}; save(LS_SYNC, SYNC); renderSyncUi();
+      }
+    };
+  }
+}
+
+async function syncInit(){
+  renderSyncUi();
+  if(!SYNC_API) return;
+  if(!SYNC.key){ SYNC.key = genCode(); save(LS_SYNC, SYNC); renderSyncUi(); syncPush(); return; }
+  const ok = await syncPull();
+  SYNC.ok = ok ? true : false; save(LS_SYNC, SYNC);
+  renderSyncUi();
+  if(ok && !S) renderHome();
+}
+
+/* ---------- session ---------- */
+let S = null;
+function newSession(mode, book, units, count){
+  let pool = WORDS.filter(w => BK(w)===book && (w.k&&w.k.length)
+                               && (units==='all' || units.includes(w.u))
+                               && !MASTERED[wrongKey(w)]);
+  if(mode==='multi') pool = pool.filter(w => MULTI_OK.has(w));
+  pool = shuffle(pool);
+  if(count>0) pool = pool.slice(0, count);
+  S = {mode, book, units, queue: pool, i:0, ans:[], t0:Date.now(),
+       locked:false, sel:new Set()};
+}
+
+/* ---------- question builders ---------- */
+function qChoice(w){
+  const correct = pick(topKeys(w.k));
+  const own = new Set(topKeys(w.k));
+  const sameUnit = (BY_UNIT[UK(w)]||[]).filter(x=>x!==w).flatMap(x=>topKeys(x.k));
+  const others = ALL_KEYS[BK(w)].filter(k=>!own.has(k) && k!==correct);
+  const near = uniq(sameUnit).filter(k=>!own.has(k) && k!==correct);
+  const distr = uniq([...shuffle(near).slice(0,2), ...shuffle(others)]).slice(0,3);
+  return {type:'choice', w, correct, opts: shuffle([correct, ...distr])};
+}
+function qMulti(w){
+  const correct = topKeys(w.k);
+  const wrongs = uniq(w.o||[]).filter(o => !correct.some(k=>k.includes(o)||o.includes(k)));
+  const cands = shuffle([
+    ...correct.map(t=>({t, ok:true})),
+    ...shuffle(wrongs).slice(0, Math.max(2, 7-correct.length)).map(t=>({t, ok:false}))
+  ]);
+  return {type:'multi', w, correct, cands};
+}
+/* a word without enough non-red meanings can't carry a 多选 question */
+function buildQ(w){ return (S.mode==='multi' && (w.o||[]).length>=2) ? qMulti(w) : qChoice(w); }
+
+/* ---------- keyboard ---------- */
+/* views that want keys set KEYH; setNav() clears it, so switching view always
+   drops the previous view's handler */
+let KEYH = null;
+document.addEventListener('keydown', e=>{
+  if(!KEYH || e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target, tag = (t.tagName||'').toLowerCase();
+  if(tag==='input' || tag==='textarea' || t.isContentEditable) return;
+  if(KEYH(e)) e.preventDefault();
+});
+
+/* ---------- views ---------- */
+function setNav(v){
+  KEYH = null;
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+}
+function renderHome(){
+  setNav('home');
+  const pref = load(LS_PREF, {mode:'choice', book:0, units:'all', count:20});
+  const p0 = Math.min(WORDS.length, 20);
+  const cnts = [10,20,30,50,0];
+  const st = {book: BOOKS[pref.book] ? pref.book : 0,
+              mode:['choice','multi','recall'].includes(pref.mode)?pref.mode:'choice',
+              units:pref.units==='all'?'all':(Array.isArray(pref.units)?pref.units:[]),
+              count:cnts.includes(pref.count)?pref.count:p0};
+  app.innerHTML = `
+  <div class="card">
+    <h2>开始练习</h2>
+    <p class="sub">考察原表<b style="color:var(--red)">标红</b>的常考词义。</p>
+
+    <h3>题型</h3>
+    <div class="modes">
+      <button class="mode" data-m="choice">
+        <b>英译中</b><span>给出单词，从 4 个中文释义中选出它的<b style="color:var(--red)">标红释义</b>。</span>
+      </button>
+      <button class="mode" data-m="multi">
+        <b>释义多选</b><span>给出单词，从该词的释义里选出<b style="color:var(--red)">哪些是标红（常考）的</b>，含同词的非标红释义作干扰。<br>当前词库 <span id="multiN"></span> 词适用</span>
+      </button>
+      <button class="mode wide" data-m="recall">
+        <b>回想自测</b><span>只给单词，先自己回想它的<b style="color:var(--red)">标红释义</b>；实在没想起可直接点「没想起」，揭晓答案后自评「想对了 / 记不清了」。<br>
+        不计选项、进度快，适合成组过词；「记不清」或「没想起」都会自动进错题本。</span>
+      </button>
+    </div>
+
+    <h3>范围</h3>
+    <p class="note" style="margin:0 0 6px">词库</p>
+    <div class="chips" id="bookChips">
+      ${BOOKS.map((b,i)=>`<button class="chip" data-b="${i}">${esc(b.name)}<small>${BOOK_N[i]}</small></button>`).join('')}
+    </div>
+    <p class="note" style="margin:12px 0 6px">单元 · 可多选${BOOKS.length>1?'（单元号在两个词库里各自独立）':''}</p>
+    <div class="chips" id="unitChips"></div>
+
+    <h3>题量</h3>
+    <div class="chips" id="cntChips">
+      ${cnts.map(c=>`<button class="chip" data-c="${c}">${c===0?'全部':c+' 题'}</button>`).join('')}
+    </div>
+
+    <div class="row" style="margin-top:24px">
+      <button class="btn primary" id="go">开始练习</button>
+      <button class="btn ghost" id="goWrong">练错题 (${WRONG.length})</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>学习统计</h2>
+    <div class="grid3">
+      <div class="stat"><b>${STATS.q}</b><span>累计答题</span></div>
+      <div class="stat"><b>${STATS.q?Math.round(STATS.ok/STATS.q*100):0}%</b><span>总正确率</span></div>
+      <div class="stat"><b>${WRONG.length}</b><span>错题本</span></div>
+    </div>
+    ${(()=>{
+      const es = Object.entries(STATS.byUnit||{}).filter(([,v])=>v.q>=5)
+        .map(([k,v])=>({k, a:v.ok/v.q, q:v.q})).sort((a,b)=>a.a-b.a).slice(0,4);
+      return es.length ? `<h3>薄弱单元</h3><div class="chips">${
+        es.map(e=>`<button class="chip" data-jump="${e.k}">${
+          esc(BOOK_NAMES[+e.k.split(':')[0]]||'')} U${e.k.split(':')[1]}<small>${
+          Math.round(e.a*100)}%</small></button>`).join('')
+      }</div>` : '';
+    })()}
+  </div>`;
+
+  /* the unit row is rebuilt whenever the book changes -- unit numbers are only
+     unique inside a book */
+  const drawUnits = ()=>{
+    const us = UNITS_OF[st.book]||[];
+    $('#multiN').textContent = WORDS.filter(w=>BK(w)===st.book && MULTI_OK.has(w)).length;
+    $('#unitChips').innerHTML =
+      `<button class="chip" data-u="all">全部单元<small>${BOOK_N[st.book]}</small></button>` +
+      us.map(u=>`<button class="chip" data-u="${u}">Unit ${u}<small>${(BY_UNIT[st.book+':'+u]||[]).length}</small></button>`).join('');
+    $('#unitChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+      const u = b.dataset.u;
+      if(u==='all') st.units='all';
+      else{
+        if(st.units==='all') st.units=[];
+        const n=+u, i=st.units.indexOf(n);
+        if(i<0) st.units.push(n); else st.units.splice(i,1);
+        if(!st.units.length) st.units='all';
+      }
+      save(LS_PREF,st); sync();
+    });
+  };
+  const sync = ()=>{
+    document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('on', b.dataset.m===st.mode));
+    document.querySelectorAll('#bookChips .chip').forEach(b=>b.classList.toggle('on', +b.dataset.b===st.book));
+    document.querySelectorAll('#cntChips .chip').forEach(b=>b.classList.toggle('on', +b.dataset.c===st.count));
+    document.querySelectorAll('#unitChips .chip').forEach(b=>{
+      const on = b.dataset.u==='all' ? st.units==='all' : (st.units!=='all' && st.units.includes(+b.dataset.u));
+      b.classList.toggle('on', on);
+    });
+  };
+  app.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;save(LS_PREF,st);sync();});
+  app.querySelectorAll('#bookChips .chip').forEach(b=>b.onclick=()=>{
+    const i = +b.dataset.b;
+    if(i===st.book) return;
+    st.book=i; st.units='all'; save(LS_PREF,st); drawUnits(); sync();
+  });
+  app.querySelectorAll('#cntChips .chip').forEach(b=>b.onclick=()=>{st.count=+b.dataset.c;save(LS_PREF,st);sync();});
+  app.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
+    const [bk,u] = b.dataset.jump.split(':');
+    st.book=+bk; st.units=[+u]; save(LS_PREF,st); drawUnits(); sync();
+    app.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('#go').onclick=()=>start(st.mode, st.book, st.units, st.count);
+  $('#goWrong').onclick=()=>{
+    if(!WRONG.length) return alert('错题本是空的，先去练习吧。');
+    S={mode:'wrong', book:st.book, units:'wrong', queue:shuffle(WRONG), i:0, ans:[],
+       t0:Date.now(), locked:false, sel:new Set()};
+    renderQuiz();
+  };
+  drawUnits();
+  sync();
+}
+
+function start(mode, book, units, count){
+  newSession(mode, book, units, count);
+  if(!S.queue.length) return alert('这个范围里没有可出的题，换个范围试试。');
+  renderQuiz();
+}
+
+function renderQuiz(){
+  setNav('home');
+  if(S.i >= S.queue.length) return renderResult();
+  const w = S.queue[S.i];
+  if(S.mode==='recall') return renderRecall(w);
+  const q = buildQ(w);
+  S.cur = q; S.locked = false; S.sel = new Set();
+
+  const isMulti = q.type==='multi';
+  const opts = isMulti ? q.cands : q.opts.map(t=>({t, ok: t===q.correct}));
+  const letters = ['A','B','C','D','E','F','G','H'];
+
+  app.innerHTML = `
+  <div class="card">
+    <div class="qhead">
+      <div class="bar"><i style="width:${S.i/S.queue.length*100}%"></i></div>
+      <div class="count">${S.i+1} / ${S.queue.length}</div>
+    </div>
+    <div class="prompt">
+      <div class="ask">${isMulti?'选出该词<b style="color:var(--red)">标红（常考）</b>的释义，可多选':'选出该词的<b style="color:var(--red)">标红释义</b>'}</div>
+      <div class="word">${esc(w.w)}<button class="speak" title="朗读">🔊</button></div>
+      <div class="pos">${unitName(w)}${isMulti?' · 共 '+q.correct.length+' 个正确项':''}</div>
+    </div>
+    <div class="opts" id="opts">
+      ${opts.map((o,i)=>`<button class="opt" data-i="${i}">
+        ${isMulti?'<span class="box"></span>':`<span class="k">${letters[i]}</span>`}
+        <span class="t">${posHtml(o.t, w.p)}</span></button>`).join('')}
+    </div>
+    <div id="fb"></div>
+    <div class="row" style="margin-top:18px">
+      <button class="btn primary" id="next" style="display:none">下一题</button>
+      <button class="btn" id="submit" style="display:${isMulti?'inline-block':'none'}">提交答案</button>
+      <button class="btn bad" id="giveup">✗ 没想起</button>
+      <button class="btn good" id="master">⭐ 标熟</button>
+      <button class="btn ghost" id="quit" style="margin-left:auto">结束</button>
+    </div>
+  </div>`;
+
+  app.querySelector('.speak').onclick = e => { e.stopPropagation(); speak(w.w); };
+  $('#quit').onclick = ()=>{ if(confirm('结束本次练习并查看结果？')) renderResult(); };
+  $('#giveup').onclick = ()=>{ if(!S.locked) grade(q, []); };
+  $('#master').onclick = ()=>{ if(S.locked) return; markMastered(w); S.i++; renderQuiz(); };
+
+  const btns = [...app.querySelectorAll('.opt')];
+  if(isMulti){
+    btns.forEach((b,i)=>b.onclick=()=>{
+      if(S.locked) return;
+      const i2=+b.dataset.i;
+      if(S.sel.has(i2)){S.sel.delete(i2);b.classList.remove('sel');}
+      else {S.sel.add(i2);b.classList.add('sel');}
+    });
+    $('#submit').onclick=()=>{
+      if(!S.sel.size) return;
+      grade(q, [...S.sel].map(i=>opts[i].t));
+    };
+  } else {
+    btns.forEach((b,i)=>b.onclick=()=>{ if(!S.locked) grade(q, [opts[+b.dataset.i].t]); });
+  }
+}
+
+/* ---------- 回想自测 ---------- */
+/* No options: the word alone, then the answer, then the user grades themselves.
+   Useful when you want to drill a whole unit by recall instead of recognition. */
+function renderRecall(w){
+  S.cur = {type:'recall', w}; S.sel = new Set();
+  const keys = topKeys(w.k);
+  app.innerHTML = `
+  <div class="card">
+    <div class="qhead">
+      <div class="bar"><i style="width:${S.i/S.queue.length*100}%"></i></div>
+      <div class="count">${S.i+1} / ${S.queue.length}</div>
+    </div>
+    <div class="prompt" id="prompt" title="点这里揭晓答案">
+      <div class="ask">先自己回想它的<b style="color:var(--red)">标红（常考）</b>释义，想好了再揭晓</div>
+      <div class="word">${esc(w.w)}<button class="speak" title="朗读">🔊</button></div>
+      <div class="pos">${unitName(w)}${keys.length>1?' · '+keys.length+' 个标红释义':''}</div>
+    </div>
+    <button class="btn primary" id="show" style="width:100%">显示答案<span class="kbd">空格</span></button>
+    <button class="btn bad" id="giveup" style="width:100%;margin-top:8px">✗ 没想起<span class="kbd">3</span></button>
+    <button class="btn good" id="master" style="width:100%;margin-top:8px">⭐ 标熟<span class="kbd">4</span></button>
+    <div id="fb"></div>
+    <div class="row" style="margin-top:18px">
+      <button class="btn primary" id="next" style="display:none">下一题</button>
+      <button class="btn ghost" id="quit" style="margin-left:auto">结束</button>
+    </div>
+  </div>`;
+
+  app.querySelector('.speak').onclick = e => { e.stopPropagation(); speak(w.w); };
+  $('#quit').onclick = ()=>{ if(confirm('结束本次练习并查看结果？')) renderResult(); };
+
+  let revealed = false, graded = false;
+
+  /* 揭晓答案的公共部分：隐藏入口、展示释义 */
+  const showAnswer = ()=>{
+    $('#show').style.display = 'none';
+    $('#giveup').style.display = 'none';
+    $('#master').style.display = 'none';
+    $('#prompt').onclick = null; $('#prompt').removeAttribute('title');
+    $('#fb').innerHTML = `
+      <div class="ans" style="margin-top:16px">
+        <b class="w">${esc(w.w)}</b>${w.d?renderDef(w.d,w.k):''}
+        ${keys.length?`<div class="keys" style="margin-top:10px">${
+          keys.map(k=>`<span class="tag">${posHtml(k, w.p)}</span>`).join('')}</div>`:''}
+      </div>`;
+  };
+
+  /* 正常揭晓：展示答案后自评「想对了 / 记不清了」 */
+  const reveal = ()=>{
+    if(revealed) return;
+    revealed = true;
+    showAnswer();
+    $('#fb').insertAdjacentHTML('beforeend', `
+      <p class="sub" style="margin:14px 0 0">对上号了吗？</p>
+      <div class="row" style="margin-top:8px">
+        <button class="btn good" id="hit">✓ 想对了<span class="kbd">1</span></button>
+        <button class="btn warn" id="fuzzy">◐ 记不清了<span class="kbd">2</span></button>
+      </div>`);
+    $('#hit').onclick   = ()=>selfGrade('hit');
+    $('#fuzzy').onclick = ()=>selfGrade('fuzzy');
+    $('#hit').focus();
+  };
+
+  /* 揭晓前直接点「没想起」：视为没掌握，揭晓答案并标记 */
+  const giveup = ()=>{
+    if(graded) return;
+    revealed = true;
+    showAnswer();
+    selfGrade('miss');
+  };
+
+  const selfGrade = k=>{
+    if(graded) return;
+    graded = true;
+    ['hit','fuzzy'].forEach(id=>{ const b=$('#'+id); if(b) b.disabled = true; });
+    record(w, k==='hit');   // 「记不清了」「没想起」都算没掌握，进错题本
+    const nx = $('#next');
+    nx.style.display = 'inline-block';
+    nx.textContent = (S.i+1>=S.queue.length) ? '查看结果' : '下一题';
+    nx.onclick = ()=>{ S.i++; renderQuiz(); };
+    nx.focus();
+    if(k==='miss'){                       // 没想起：答案下方标一句结果
+      $('#fb').insertAdjacentHTML('beforeend', `<div class="fb no">✗ 没想起</div>`);
+    } else {
+      const b = $('#'+k); if(b) b.classList.add('on');
+    }
+    $('#fb').insertAdjacentHTML('beforeend', masterNowButton(w));
+    bindMasterNow(w);
+  };
+
+  $('#prompt').onclick = reveal;
+  $('#show').onclick  = reveal;
+  $('#giveup').onclick = giveup;
+  $('#master').onclick = ()=>{ markMastered(w); S.i++; renderQuiz(); };
+
+  KEYH = e=>{
+    if(!revealed){
+      if(e.key===' '||e.key==='Enter') return (reveal(), true);
+      if(e.key==='3') return (giveup(), true);
+      if(e.key==='4') return (markMastered(w), S.i++, renderQuiz(), true);
+      return false;
+    }
+    if(!graded){                       // must self-assess before moving on
+      if(e.key==='1') return (selfGrade('hit'), true);
+      if(e.key==='2') return (selfGrade('fuzzy'), true);
+      return e.key===' '||e.key==='Enter';
+    }
+    if(e.key===' '||e.key==='Enter'){ $('#next').click(); return true; }
+    return false;
+  };
+}
+
+function grade(q, chosen){
+  S.locked = true;
+  const w = q.w;
+  /* q.correct is a string for 英译中 and an array for 释义多选 */
+  const corrList   = (Array.isArray(q.correct) ? q.correct : [q.correct]).filter(Boolean);
+  const correctSet = new Set(corrList);
+  const chosenSet  = new Set(chosen);
+  const isRight = q.type==='multi'
+    ? (chosenSet.size===correctSet.size && [...chosenSet].every(x=>correctSet.has(x)))
+    : correctSet.has(chosen[0]);
+
+  const letters = ['A','B','C','D','E','F','G','H'];
+  const btns = [...app.querySelectorAll('.opt')];
+  const opts = q.type==='multi' ? q.cands : q.opts.map(t=>({t, ok:t===q.correct}));
+  btns.forEach((b,i)=>{
+    const t = opts[i].t;
+    b.classList.add('locked'); b.classList.remove('sel');
+    if(q.type==='multi'){
+      const should = correctSet.has(t), did = chosenSet.has(t);
+      if(should) b.classList.add('correct');
+      else if(did) b.classList.add('wrong');
+    } else {
+      if(t===q.correct) b.classList.add('correct');
+      else if(chosenSet.has(t)) b.classList.add('wrong');
+    }
+    b.onclick=null;
+  });
+
+  const keysHtml = topKeys(w.k).map(k=>`<span class="tag">${esc(k)}</span>`).join('');
+  const missed = !chosen || chosen.length===0;   // 「没想起」= 未选任何项
+  $('#fb').innerHTML = `<div class="fb ${isRight?'ok':'no'}">
+    <b>${isRight?'✓ 答对了':(missed?'✗ 没想起':'✗ 答错了')}</b>${isRight?'':' · 正确答案：'+corrText(corrList, w.p)}
+    <div class="def"><b style="color:var(--ink)">${esc(w.w)}</b> ${w.d?renderDef(w.d,w.k):''}</div>
+    ${keysHtml?`<div class="keys" style="margin-top:9px">${keysHtml}</div>`:''}
+  </div>${masterNowButton(w)}`;
+  $('#submit').style.display='none';
+  const gu = $('#giveup'); if(gu) gu.style.display='none';
+  const mt = $('#master'); if(mt) mt.style.display='none';
+  $('#next').style.display='inline-block';
+  $('#next').textContent = (S.i+1>=S.queue.length) ? '查看结果' : '下一题';
+  $('#next').onclick = ()=>{ S.i++; renderQuiz(); };
+  $('#next').focus();
+
+  bindMasterNow(w);
+  record(w, isRight);
+}
+
+function record(w, ok){
+  STATS.q++; if(ok) STATS.ok++;
+  const bu = STATS.byUnit[UK(w)] = STATS.byUnit[UK(w)] || {q:0,ok:0};
+  bu.q++; if(ok) bu.ok++;
+  save(LS_STATS, STATS);
+
+  const i = WRONG.findIndex(x=>x.w===w.w && x.u===w.u && BK(x)===BK(w));
+  if(ok){
+    if(i>=0){ WRONG[i].n=(WRONG[i].n||1)-1; if(WRONG[i].n<=0) WRONG.splice(i,1); }
+  } else {
+    if(i>=0) WRONG[i].n=(WRONG[i].n||1)+1;
+    else WRONG.push({w:w.w,u:w.u,b:BK(w),d:w.d,k:w.k,o:w.o,n:1,ts:Date.now()});
+  }
+  save(LS_WRONG, WRONG);
+  S.ans.push({w, ok});
+}
+
+/* 「标熟」：词已掌握，练习时跳过；同时从错题本移出 */
+function markMastered(w){
+  MASTERED[wrongKey(w)] = Date.now();
+  save(LS_MASTERED, MASTERED);
+  const i = WRONG.findIndex(x=>x.w===w.w && x.u===w.u && BK(x)===BK(w));
+  if(i>=0){ WRONG.splice(i,1); save(LS_WRONG, WRONG); }
+}
+function unMaster(k){ delete MASTERED[k]; save(LS_MASTERED, MASTERED); }
+
+/* 作答后（已看到答案）仍可标熟：切换状态，不推进题目 */
+function masterNowButton(w){
+  return MASTERED[wrongKey(w)]
+    ? '<button class="btn good on" id="mNow" style="margin-top:12px">✓ 已标熟</button>'
+    : '<button class="btn good" id="mNow" style="margin-top:12px">⭐ 标熟</button>';
+}
+function bindMasterNow(w){
+  const b = $('#mNow'); if(!b) return;
+  b.onclick = ()=>{
+    if(MASTERED[wrongKey(w)]){ unMaster(wrongKey(w)); b.textContent='⭐ 标熟'; b.classList.remove('on'); }
+    else { markMastered(w); b.textContent='✓ 已标熟'; b.classList.add('on'); }
+  };
+}
+
+function renderResult(){
+  setNav('home');
+  const n=S.ans.length, ok=S.ans.filter(a=>a.ok).length;
+  const pct = n?Math.round(ok/n*100):0;
+  const secs = Math.round((Date.now()-S.t0)/1000);
+  const bad = S.ans.filter(a=>!a.ok);
+  const recall = S.mode==='recall';
+  if(n){ STATS.sess++; save(LS_STATS,STATS); }
+  const msg = pct>=90?'太稳了，这一单元可以过了。':pct>=75?'不错，把错题再刷一遍就扎实了。':
+              pct>=60?'基础还行，标红释义再强化一下。':'这一遍偏弱，建议先看词表再来一遍。';
+
+  app.innerHTML = `
+  <div class="card">
+    <div class="score">
+      <div class="n" style="color:${pct>=80?'var(--green)':pct>=60?'var(--amber)':'var(--red)'}">
+        ${ok}<span>/${n}</span></div>
+      <div class="l">${recall?'记住率':'正确率'} ${pct}% · 用时 ${Math.floor(secs/60)}分${secs%60}秒</div>
+    </div>
+    <p class="sub" style="text-align:center;margin-top:10px">${msg}</p>
+    <div class="row" style="margin-top:20px;justify-content:center">
+      ${bad.length?`<button class="btn primary" id="again">重练${recall?'没掌握的':'错题'} (${bad.length})</button>`:''}
+      <button class="btn" id="home">返回首页</button>
+    </div>
+  </div>
+  ${bad.length?`<div class="card"><h2>${recall?'本次没掌握':'本次错题'}</h2>${
+    bad.map(({w})=>`<div class="item">
+      <div class="top"><span class="w">${esc(w.w)}</span><span class="badge">${esc(unitName(w))}</span>
+      <button class="x" data-sp="${esc(w.w)}" title="朗读">🔊</button></div>
+      <div class="d">${w.d?renderDef(w.d,w.k):''}</div>
+      <div class="keys">${topKeys(w.k).map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div>
+    </div>`).join('')}</div>`:''}`;
+
+  app.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>speak(b.dataset.sp));
+  if($('#again')) $('#again').onclick=()=>{
+    S={mode:S.mode, book:S.book, units:S.units, queue:shuffle(bad.map(a=>a.w)), i:0, ans:[],
+       t0:Date.now(), locked:false, sel:new Set()};
+    renderQuiz();
+  };
+  $('#home').onclick=renderHome;
+}
+
+function renderWrong(){
+  setNav('wrong');
+  if(!WRONG.length){ app.innerHTML=`<div class="card"><div class="empty">错题本是空的。<br>答错的词会自动收进这里。</div></div>`; return; }
+  const byU={}; for(const x of WRONG) (byU[BK(x)+':'+x.u]=byU[BK(x)+':'+x.u]||[]).push(x);
+  const us = Object.keys(byU).sort((a,b)=>{
+    const [ba,ua]=a.split(':'), [bb,ub]=b.split(':');
+    return ba-bb || ua-ub;
+  });
+  app.innerHTML = `
+  <div class="card">
+    <h2>错题本</h2>
+    <p class="sub">共 ${WRONG.length} 词 · 连续答对后会自动移出</p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" id="prac">练习全部错题</button>
+      <button class="btn" id="exp">导出 Obsidian</button>
+      <button class="btn ghost" id="clr">清空</button>
+    </div>
+  </div>
+  ${us.map(u=>`<div class="card">
+    <h3 style="margin-top:0">${esc(BOOK_NAMES[+u.split(':')[0]])} Unit ${u.split(':')[1]} · ${byU[u].length} 词</h3>
+    ${byU[u].map(x=>`<div class="item">
+      <div class="top"><span class="w">${esc(x.w)}</span>
+        ${x.n>1?`<span class="badge red">错 ${x.n} 次</span>`:''}
+        <button class="x" data-rm="${BK(x)}:${esc(x.w)}" title="移出">×</button></div>
+      <div class="d">${x.d?renderDef(x.d,x.k):''}</div>
+      <div class="keys">${topKeys(x.k||[]).map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div>
+    </div>`).join('')}
+  </div>`).join('')}`;
+
+  app.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{
+    const [bk,w] = b.dataset.rm.split(':');
+    WRONG = WRONG.filter(x=>!(x.w===w && BK(x)===+bk)); save(LS_WRONG,WRONG); renderWrong();
+  });
+  $('#prac').onclick=()=>{
+    S={mode:'choice', book:0, units:'wrong', queue:shuffle(WRONG), i:0, ans:[],
+       t0:Date.now(), locked:false, sel:new Set()};
+    renderQuiz();
+  };
+  $('#clr').onclick=()=>{ if(confirm('确定清空错题本？')){ WRONG=[]; save(LS_WRONG,WRONG); renderWrong(); } };
+  $('#exp').onclick=exportWrong;
+}
+
+/* Obsidian-friendly markdown export of the wrong answers: grouped by unit,
+   with the 标红 meanings highlighted and the word's part of speech labelled. */
+function mdDef(def, keys){
+  const ks = topKeys(keys).sort((a,b)=>b.length-a.length);
+  const n = def.length;
+  const marked = new Uint8Array(n);
+  for(const e of ks){
+    let from = 0, idx;
+    while((idx = def.indexOf(e, from)) !== -1){
+      let overlap = false;
+      for(let i=idx; i<idx+e.length; i++){ if(marked[i]){ overlap = true; break; } }
+      if(!overlap){ for(let i=idx; i<idx+e.length; i++) marked[i] = 1; }
+      from = idx + 1;
+    }
+  }
+  let out = '';
+  for(let i=0; i<n; ){
+    if(marked[i]){ out += '=='; while(i<n && marked[i]) out += def[i++]; out += '=='; }
+    else out += def[i++];
+  }
+  return out;
+}
+function downloadText(filename, text){
+  const blob = new Blob([text], {type:'text/markdown;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+}
+function exportWrong(){
+  if(!WRONG.length) return;
+  const byU = {};
+  for(const x of WRONG) (byU[BK(x)+':'+x.u] = byU[BK(x)+':'+x.u] || []).push(x);
+  const us = Object.keys(byU).sort((a,b)=>{
+    const [ba,ua]=a.split(':'), [bb,ub]=b.split(':');
+    return ba-bb || ua-ub;
+  });
+  const d = new Date();
+  const ymd = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const L = ['---','tags:','  - 考研英语','  - 错题本','---','','# 考研英语错题本','','> 共 '+WRONG.length+' 词 · 导出于 '+ymd,''];
+  for(const u of us){
+    const [bk, un] = u.split(':');
+    L.push('## '+BOOK_NAMES[+bk]+' Unit '+un, '');
+    for(const x of byU[u]){
+      const full = WORDS.find(w => w.w===x.w && w.u===x.u && BK(w)===x.b);
+      const p = (full && full.p) || {};
+      const def = (full && full.d) || x.d || '';
+      const keys = (full && full.k) || x.k || [];
+      const kstr = topKeys(keys).map(k => '**'+(posOf(k,p)?posOf(k,p)+'.':'')+k+'**').join('、');
+      L.push('- **'+x.w+'**'+(x.n>1?'（错 '+x.n+' 次）':''));
+      if(kstr) L.push('  - 重点：'+kstr);
+      if(def) L.push('  - 释义：'+mdDef(def, keys));
+    }
+    L.push('');
+  }
+  downloadText('考研英语错题本_'+ymd+'.md', L.join('\n'));
+}
+function renderMastered(){
+  setNav('mastered');
+  const list = Object.keys(MASTERED).map(k=>{
+    const p = k.split(':');
+    return {k, b:+p[0], u:+p[1], w: p.slice(2).join(':')};
+  });
+  if(!list.length){ app.innerHTML=`<div class="card"><div class="empty">还没有标熟的词。<br>练习时点「⭐ 标熟」，已掌握的单词就会移出练习。</div></div>`; return; }
+  const byU={}; for(const x of list) (byU[x.b+':'+x.u]=byU[x.b+':'+x.u]||[]).push(x);
+  const us = Object.keys(byU).sort((a,b)=>{
+    const [ba,ua]=a.split(':'), [bb,ub]=b.split(':');
+    return ba-bb || ua-ub;
+  });
+  app.innerHTML = `
+  <div class="card">
+    <h2>已标熟</h2>
+    <p class="sub">共 ${list.length} 词 · 标熟后不再出现在练习里，点 × 可取消</p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn ghost" id="clrM">全部取消标熟</button>
+    </div>
+  </div>
+  ${us.map(u=>`<div class="card">
+    <h3 style="margin-top:0">${esc(BOOK_NAMES[+u.split(':')[0]])} Unit ${u.split(':')[1]} · ${byU[u].length} 词</h3>
+    ${byU[u].map(x=>{
+      const w = WORDS.find(w=>w.w===x.w && w.u===x.u && BK(w)===x.b);
+      const def = w?w.d:'', keys = w?w.k:(x.k||[]);
+      return `<div class="item">
+      <div class="top"><span class="w">${esc(x.w)}</span>
+        <button class="x" data-um="${esc(x.k)}" title="取消标熟">×</button></div>
+      ${def?`<div class="d">${renderDef(def,keys)}</div>`:''}
+      ${keys.length?`<div class="keys">${topKeys(keys).map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div>`:''}
+    </div>`;
+    }).join('')}
+  </div>`).join('')}`;
+  app.querySelectorAll('[data-um]').forEach(b=>b.onclick=()=>{ unMaster(b.dataset.um); renderMastered(); });
+  $('#clrM').onclick=()=>{ if(confirm('确定全部取消标熟？')){ MASTERED={}; save(LS_MASTERED,MASTERED); renderMastered(); } };
+}
+
+function renderSearch(){
+  setNav('search');
+  app.innerHTML = `
+  <div class="card">
+    <h2>查词</h2>
+    <p class="sub">支持英文单词、中文释义模糊搜索</p>
+    <div style="margin-top:14px">
+      <input type="search" id="q" placeholder="输入单词或中文，如 judgment / 审判 / 陪审" autocomplete="off">
+    </div>
+    <div id="res" style="margin-top:6px"></div>
+  </div>`;
+  const q=$('#q'), res=$('#res');
+  const draw = ()=>{
+    const t=q.value.trim().toLowerCase();
+    if(!t){ res.innerHTML=`<div class="empty">共 ${WORDS.length} 词，输入关键词开始查找</div>`; return; }
+    const hit = WORDS.filter(w =>
+      w.w.toLowerCase().includes(t) || (w.d||'').toLowerCase().includes(t));
+    if(!hit.length){ res.innerHTML=`<div class="empty">没有找到「${esc(q.value)}」</div>`; return; }
+    res.innerHTML = `<p class="sub" style="margin:10px 0 0">找到 ${hit.length} 个</p>` +
+      hit.slice(0,120).map(w=>`<div class="item">
+        <div class="top"><span class="w">${esc(w.w)}</span>
+          <span class="badge">${esc(unitName(w))}</span>
+          <button class="x" data-sp="${esc(w.w)}" title="朗读">🔊</button></div>
+        <div class="d">${w.d?renderDef(w.d,w.k):''}</div>
+        <div class="keys">${topKeys(w.k||[]).map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div>
+      </div>`).join('') + (hit.length>120?'<div class="empty">…仅显示前 120 条</div>':'');
+    res.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>speak(b.dataset.sp));
+  };
+  q.oninput = draw;
+  draw();
+  q.focus();
+}
+
+
+/* ---------- boot ---------- */
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  ({home:renderHome, wrong:renderWrong, mastered:renderMastered, search:renderSearch})[b.dataset.v]();
+});
+renderHome();
+syncInit();
+})();
+</script>
+</body>
+</html>

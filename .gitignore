@@ -1,0 +1,25 @@
+# Local credentials and cloud function configuration
+cloudbaserc.json
+.env
+.env.*
+# Dependencies, caches, generated and working files
+node_modules/
+__pycache__/
+*.pyc
+backup/
+logs/
+crops/
+images/
+pipeline/
+cloze_reading/
+cloudflare-optional/
+dist/
+nul
+# Intermediate data and local analysis
+/data/*
+!/data/words.json
+!/data/words_jc.json
+coverage.py
+phrase_coverage.py
+uncovered_words.txt
+url.txt
